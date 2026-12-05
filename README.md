@@ -22,6 +22,7 @@
 | KScaNN召回算法 | Kunpeng Scalable Nearest Neighbors，鲲鹏向量检索算法，基于倒排索引，结合鲲鹏架构深度优化索引布局和算法流程，充分挖掘芯片潜力形成的向量检索算法。 | [KScaNN文档](./docs/zh/kscann/README.md) <br>**仅提供文档仓路径，代码仓待开源。** |
 | KRL鲲鹏检索算子库 | Kunpeng Retrieval Library，鲲鹏检索算子库，基于鲲鹏平台优化的用于加速向量检索的算子库，KRL可通过替换算子的形式对faiss原生的HNSW、PQFS、IVFPQ和IVFPQFS等算法进行加速。 | [KRL文档](./docs/zh/krl/README.md)<br>**仅提供文档仓路径，代码仓待开源。** |
 | KVecTurbo召回向量检索加速组件 | KVecTurbo是鲲鹏自研的向量检索加速组件，可对接openGauss向量数据库使用。KVecTurbo通过将高维向量量化压缩，快速获取query的近邻，同时使用SIMD指令集加速距离计算，用于多维向量最近邻搜索。 |[KVecTurbo](https://gitcode.com/boostkit/kvecturbo) |
+| gd-hnsw分布式检索算法 | gd_hnsw是一个面向鲲鹏ARM架构的全局分布式检索算法。相较于传统分片检索的方式（各分片独立检索再汇聚，总计算量随之放大），该算法在全部数据上构建一张HNSW全局图再按分片存储，保留跨分片图边；利用灵衢统一总线的高带宽、低时延远端内存访问能力实现分布式全局检索，减少计算量提升吞吐。 |[gd_hnsw](https://gitcode.com/boostkit/gd_hnsw) |
 
 ## 召回算法扩展
 
@@ -32,6 +33,7 @@
 | Faiss扩展 | Faiss检索引擎鲲鹏亲和优化，包含向量化、维度交织查表累加及向量过滤压缩等关键技术。 |<ul><li>[源码仓](https://github.com/facebookresearch/faiss/releases/tag/v1.8.0)</li><li>[扩展仓](https://gitcode.com/boostkit/faiss)</li></ul> |
 | RaBitQ扩展 | RaBitQ算法扩展至ARM64（AArch64）架构，引入FP16精度优化、NEON SIMD向量化、汇编级LUT加速、SOAR溢出向量分配、ML自适应nprobe等多项性能优化。 | <ul><li>[源码仓](https://github.com/gaoj0017/RaBitQ)</li><li>[扩展仓](https://gitcode.com/boostkit/rabitq)</li></ul> |
 | DiskANN扩展 | DiskANN算法扩展至ARM64（AArch64）架构，引入NEON SIMD向量化、数据布局优化（邻接表驻留内存）、异步IO流水化、精排队列缩减等多项性能优化。 | <ul><li>[源码仓](https://github.com/microsoft/DiskANN/releases/tag/0.7.0)</li><li>[扩展仓](https://gitcode.com/boostkit/diskann)</li></ul> |
+| vsag扩展 | vsag算法扩展至ARM64（AArch64）架构，引入RaBitQ 4bit查表、预处理阶段Computer对象池化复用、BFS图序底库重排、SQ8和SQ8 Uniform batch4距离计算等核心优化。 | <ul><li>[源码仓](https://github.com/antgroup/vsag)</li><li>[扩展仓](https://gitcode.com/boostkit/vsag)</li></ul> |
 
 ## 在线推理扩展
 
@@ -51,16 +53,14 @@
 | 算法名称 | 描述 | 仓库路径 |
 | --- | --- | --- |
 | TensorFlow扩展 | TensorFlow框架鲲鹏亲和优化，包含TF原生算子优化等特性。 | <ul><li>[源码仓](https://github.com/tensorflow/tensorflow)</li><li>[扩展仓](https://gitcode.com/boostkit/tensorflow)</li></ul> |
-| TensorFlow serving扩展 | TensorFlow serving框架鲲鹏亲和优化，包含线程调度优化等特性。 | <ul><li>[源码仓](https://github.com/tensorflow/serving)</li><li>[扩展仓](https://gitcode.com/boostkit/tensorflow-serving)</li></ul> |
-| TVM扩展 | TVM框架鲲鹏亲和优化，包含softmax算子优化等特性。 |<ul><li>[源码仓](https://github.com/apache/tvm)</li><li>[扩展仓](https://gitee.com/openeuler/sra_tvm_adapter)</li></ul> |
-| oneDNN扩展 | KDNN算子库通过插件化形式对接开源oneDNN库提供完整能力。 | <ul><li>[源码仓](https://github.com/uxlfoundation/oneDNN)</li><li>[扩展仓](https://gitee.com/openeuler/kail_dnn_adapter)</li></ul> |
 | TensorRT-LLM扩展 | 包含算子优化、访存优化、参数配置等特性。 | <ul><li>[源码仓](https://github.com/NVIDIA/TensorRT-LLM)</li><li>[扩展仓](https://gitcode.com/boostkit/tensorrt-llm)</li></ul> |
+| Onnxruntime扩展 | 包含图融合、算子执行、算子调度等方面的性能优化。 | <ul><li>[扩展仓](https://gitcode.com/boostkit/onnxruntime)</li></ul> |
 
 ## 工具
 
 ### Benchmark
 
-[搜推模型推理性能Benchmark](https://gitee.com/openeuler/sra_benchmark)：包含DLRM、Wide & Deep等多个模型的排序推理性能Benchmark。
+[搜推模型推理性能Benchmark](https://gitcode.com/boostkit/sra_benchmark)：包含DLRM、Wide & Deep等多个模型的排序推理性能Benchmark。
 
 ## 文档
 
