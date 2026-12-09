@@ -22,6 +22,7 @@ The BoostSRA suite delivers high-performance application-layer acceleration for 
 | KScaNN| Kunpeng Scalable Nearest Neighbors (KScaNN) is an inverted index-based vector retrieval algorithm that deeply optimizes index layout, algorithmic logic, and computing process to fully unlock the chip potential.| [KScaNN documentation](./docs/en/kscann/README.md)<br>**Only the documentation repository path is provided. The code repository will be released as open source at a later stage.**|
 | KRL| Kunpeng Retrieval Library (KRL) is an operator library optimized for the Kunpeng platform to accelerate vector retrieval. KRL operators can be enabled to accelerate algorithms such as HNSW, PQFS, IVFPQ, and IVFPQFS—implemented in the open-source Facebook AI Similarity Search (Faiss) library.| [KRL documentation](./docs/en/krl/README.md)<br>**Only the documentation repository path is provided. The code repository will be released as open source at a later stage.**|
 | KVecTurbo| KVecTurbo is a proprietary vector retrieval acceleration component and can work with the openGauss vector database. It quantifies and compresses high-dimensional vectors to quickly obtain the near neighbors of a query. In addition, KVecTurbo uses the SIMD instructions to accelerate distance calculation for multidimensional Nearest Neighbor Search (NNS).|[KVecTurbo](https://gitcode.com/boostkit/kvecturbo) |
+| gd-hnsw| gd_hnsw is a global distributed retrieval algorithm for the Kunpeng Arm architecture. Unlike traditional sharded retrieval, where each shard searches independently and the results are then merged, which multiplies the total computation, gd_hnsw builds a single global HNSW graph over all data and stores it by shard while preserving cross-shard graph edges. It leverages the high-bandwidth, low-latency remote memory access of the Lingqu unified bus to enable distributed global retrieval, reducing computation and improving throughput.|[gd_hnsw](https://gitcode.com/boostkit/gd_hnsw) |
 
 ## Recall Algorithm Extensions
 
@@ -31,6 +32,8 @@ The BoostSRA suite delivers high-performance application-layer acceleration for 
 | hnswlib extension| Optimized for Kunpeng processors, it supports FP16 data type through vectorization and leverages optimization policies such as prefetching and instruction rescheduling.| <ul><li>[Source code repository](https://github.com/nmslib/hnswlib)</li><li>[Expansion repository](https://gitcode.com/boostkit/hnswlib)</li></ul> |
 | Faiss extension| Tailored to the Kunpeng architecture, it integrates vectorization, dimension-interleaved lookup and accumulation, and vector filtering and compression.| <ul><li>[Source code repository](https://github.com/facebookresearch/faiss/releases/tag/v1.8.0)</li><li>[Extension repository](https://gitcode.com/boostkit/faiss)</li></ul> |
 | RaBitQ extension| It adapts the RaBitQ algorithm for the Arm Architecture 64-bit (AArch64) architecture, introducing FP16 precision optimization, NEON SIMD vectorization, assembly-level Lookup Table (LUT) acceleration, Spilling with Orthogonality-Amplified Residuals (SOAR) vector allocation, and ML-based adaptive nprobe.| <ul><li>[Source code repository](https://github.com/gaoj0017/RaBitQ)</li><li>[Extension repository](https://gitcode.com/boostkit/rabitq)</li></ul> |
+| DiskANN extension| It adapts the DiskANN algorithm for the Arm Architecture 64-bit (AArch64) architecture, introducing multiple performance optimizations such as NEON SIMD vectorization, data layout optimization (adjacency list resident in memory), asynchronous I/O pipelining, and refined queue reduction.| <ul><li>[Source code repository](https://github.com/microsoft/DiskANN/releases/tag/0.7.0)</li><li>[Extension repository](https://gitcode.com/boostkit/diskann)</li></ul> |
+| vsag extension| It adapts the vsag algorithm for the Arm Architecture 64-bit (AArch64) architecture, introducing core optimizations such as RaBitQ 4-bit lookup, pooling and reuse of Computer objects in the preprocessing stage, BFS-order base-set reordering, and SQ8 and SQ8 Uniform batch4 distance computation.| <ul><li>[Source code repository](https://github.com/antgroup/vsag)</li><li>[Extension repository](https://gitcode.com/boostkit/vsag)</li></ul> |
 
 ## Real-time Inference Extensions
 
@@ -50,16 +53,14 @@ The BoostSRA suite delivers high-performance application-layer acceleration for 
 | Algorithm| Description| Repository Path|
 | :---| :--- | :--- |
 | TensorFlow extension| Optimized the TensorFlow framework for the Kunpeng platform, including native TensorFlow (TF) operator optimizations.| <ul><li>[Source code repository](https://github.com/tensorflow/tensorflow)</li><li>[Extension repository](https://gitcode.com/boostkit/tensorflow)</li></ul>|
-| TensorFlow Serving extension| Optimized the TensorFlow Serving framework for the Kunpeng platform, including thread scheduling optimizations.| <ul><li>[Source code repository](https://github.com/tensorflow/serving)</li><li>[Extension repository](https://gitcode.com/boostkit/tensorflow-serving)</li></ul>|
-| TVM extension| Optimized the TVM framework for the Kunpeng platform, including softmax operator optimizations.| <ul><li>[Source code repository](https://github.com/apache/tvm)</li><li>[Extension repository](https://gitee.com/openeuler/sra_tvm_adapter)</li></ul>|
-| oneDNN extension| KDNN can be integrated into the open-source oneDNN as a plugin to provide full DNN capabilities.| <ul><li>[Source code repository](https://github.com/uxlfoundation/oneDNN)</li><li>[Expansion repository](https://gitee.com/openeuler/kail_dnn_adapter)</li></ul>|
 | TensorRT-LLM extension| It includes features such as operator optimizations, memory access optimizations, and parameter configuration features.| <ul><li>[Source code repository](https://github.com/NVIDIA/TensorRT-LLM)</li><li>[Extension repository](https://gitcode.com/boostkit/tensorrt-llm)</li></ul>|
+| Onnxruntime extension| It includes performance optimizations in graph fusion, operator execution, operator scheduling, and other areas.| <ul><li>[Extension repository](https://gitcode.com/boostkit/onnxruntime)</li></ul>|
 
 ## Tools
 
 ### Benchmark
 
-[SRA benchmark](https://gitee.com/openeuler/sra_benchmark): includes the ranking inference performance benchmarks for multiple models, such as DLRM and Wide & Deep.
+[SRA benchmark](https://gitcode.com/boostkit/sra_benchmark): includes the ranking inference performance benchmarks for multiple models, such as DLRM and Wide & Deep.
 
 ## Documents
 
