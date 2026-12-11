@@ -170,7 +170,7 @@ KScaNN depends on the open-source ScaNN optimized for Kunpeng to provide full fu
     yum install python python3-devel python3-pip rsync libomp libuuid-devel
     ```
 
-    Ensure that KScaNN is located in `/usr/local/sra_recall/lib/kscann` and AVX2KI is located in `/usr/local/ksl/lib`.
+    Ensure that KScaNN is located in `/usr/local/sra_kscann` and AVX2KI is located in `/usr/local/ksl/lib`.
 
 9. Start the build.
 
@@ -183,7 +183,7 @@ KScaNN depends on the open-source ScaNN optimized for Kunpeng to provide full fu
     2. Run the following commands to install the dependencies:
 
         ```bash
-        cd /path/to/scann
+        cd /path/to/kscann-build/sra_scann_adapter
         sh project.sh --prepare
         ```
 
@@ -193,14 +193,14 @@ KScaNN depends on the open-source ScaNN optimized for Kunpeng to provide full fu
         sh project.sh --build_whl
         ```
 
-    4. The resulting Python installation package `scann-1.2.10-cp39-cp39-linux_aarch64.whl` is stored in `/path/to/kscann-build/scann`.
+    4. The resulting Python installation package `scann-1.2.10-cp39-cp39-linux_aarch64.whl` is stored in `/path/to/kscann-build/sra_scann_adapter/scann`.
     5. Run the following command to build the dynamic library file of ScaNN:
 
         ```bash
         sh project.sh --build_scann_cc_sve
         ```
 
-        The resulting dynamic library file `libscann_cc.so` is stored in `/path/to/kscann-build/scann`.
+        The resulting dynamic library file `libscann_cc.so` is stored in `/path/to/kscann-build/sra_scann_adapter/scann`.
 
         >![note](public_sys-resources/icon-note.gif) **NOTE:**
         >`project.sh` contains the following compilation options. You can select them as required:
@@ -213,10 +213,10 @@ KScaNN depends on the open-source ScaNN optimized for Kunpeng to provide full fu
         >
         >If the message "unable to find valid certification path to requested target" is displayed during environment setup, see [The Certificate Path Cannot Be Found During ScaNN Compilation](https://www.hikunpeng.com/document/detail/en/SRA/ecosystemEnable/ScaNN/kunpengscann_02_0014.html) in the _ScaNN Porting Guide_.
 
-10. Install the WHL file.
+10. Install the wheel from the `sra_scann_adapter` root directory.
 
     ```bash
-    pip install scann-1.2.10-cp39-cp39-linux_aarch64.whl
+    pip install ./scann/scann-1.2.10-cp39-cp39-linux_aarch64.whl
     ```
 
 11. Run the `pip show` command to check whether ScaNN 1.2.10 has been installed.

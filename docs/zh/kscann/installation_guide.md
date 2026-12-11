@@ -147,7 +147,7 @@ KScaNN依赖基于鲲鹏优化的开源ScaNN以提供完整的功能。因此安
     yum install python python3-devel python3-pip rsync libomp libuuid-devel
     ```
 
-    确保KScaNN位于“/usr/local/sra\_recall/lib/kscann”，AVX2KI位于“/usr/local/ksl/lib”。
+    确保KScaNN位于“/usr/local/sra_kscann”，AVX2KI位于“/usr/local/ksl/lib”。
 
 9. 开始编译。
 
@@ -160,7 +160,7 @@ KScaNN依赖基于鲲鹏优化的开源ScaNN以提供完整的功能。因此安
     2. 运行以下指令以进行必要的依赖安装。
 
         ```bash
-        cd /path/to/scann
+        cd /path/to/kscann-build/sra_scann_adapter
         sh project.sh --prepare
         ```
 
@@ -170,14 +170,14 @@ KScaNN依赖基于鲲鹏优化的开源ScaNN以提供完整的功能。因此安
         sh project.sh --build_whl
         ```
 
-    4. 构建完的Python安装包scann-1.2.10-cp39-cp39-linux\_aarch64.whl位于“/path/to/kscann-build/scann”下。
+    4. 构建完的Python安装包scann-1.2.10-cp39-cp39-linux\_aarch64.whl位于“/path/to/kscann-build/sra_scann_adapter/scann”下。
     5. 运行以下指令以开始ScaNN的动态库文件的构建。
 
         ```bash
         sh project.sh --build_scann_cc_sve
         ```
 
-        构建完的动态库文件libscann\_cc.so位于“/path/to/kscann-build/scann”下。
+        构建完的动态库文件libscann\_cc.so位于“/path/to/kscann-build/sra_scann_adapter/scann”下。
 
         >![note](public_sys-resources/icon-note.gif) **说明：** 
         >project.sh中包含以下编译选项，可根据需求进行选择：
@@ -190,10 +190,10 @@ KScaNN依赖基于鲲鹏优化的开源ScaNN以提供完整的功能。因此安
         >
         >若环境搭建过程中提示“unable to find valid certification path to requested target”，请参见《ScaNN 移植指南》中的[编译ScaNN过程中提示找不到证书路径的解决办法](https://www.hikunpeng.com/document/detail/zh/SRA/ecosystemEnable/ScaNN/kunpengscann_02_0014.html)章节解决。
 
-10. 安装whl。
+10. 在`sra_scann_adapter`根目录安装wheel。
 
     ```bash
-    pip install scann-1.2.10-cp39-cp39-linux_aarch64.whl
+    pip install ./scann/scann-1.2.10-cp39-cp39-linux_aarch64.whl
     ```
 
 11. 执行**pip** **show**命令确认scann==1.2.10已安装。
