@@ -81,7 +81,7 @@ This section describes how to install KBest using the RPM package and verify KBe
     └── boostsra-kbest-xxxx-cp39-cp39-linux_aarch64.whl
     ```
 
-    <code>boostsra-kbest-_*xxxx*_.aarch64.rpm</code> contains the header files and dynamic library files of KBest. <code>boostsra-kbest-_*xxxx*_-cp39-cp39-linux\_aarch64.whl</code> is the required installation package for testing the KBest Python framework. <code>_xxxx_</code> indicates the version of the KBest software package.
+    The RPM contains the KBest headers and shared library. In each filename and command below, replace `xxxx` with the version in the corresponding RPM or wheel filename. The two versions may differ.
 
 2. Install the RPM package.
 
@@ -91,15 +91,12 @@ This section describes how to install KBest using the RPM package and verify KBe
 
     After the installation is complete, the environment variable <code>LD_LIBRARY_PATH</code> is automatically added to <code>/etc/profile</code>, that is, the directory <code>/usr/local/sra_kbest/lib</code> where the KBest dynamic library file is located.
 
-    In the preceding command, <code>_xxxx_</code> indicates the version.
-
-3. Install the WHL file.
+3. Install the wheel. If the extracted filename starts with `boostsra-kbest-`, use the `mv` command below to normalize the distribution name. If it already starts with `boostsra_kbest-`, skip the rename.
 
     ```bash
-    pip install boostsra-kbest-xxxx-cp39-cp39-linux_aarch64.whl
+    mv boostsra-kbest-xxxx-cp39-cp39-linux_aarch64.whl boostsra_kbest-xxxx-cp39-cp39-linux_aarch64.whl
+    python3.9 -m pip install ./boostsra_kbest-xxxx-cp39-cp39-linux_aarch64.whl
     ```
-
-    In the preceding command, <code>_xxxx_</code> indicates the version.
 
 **Verifying the Installation <a name="section10493153333112"></a>**
 
@@ -119,13 +116,13 @@ This section describes how to install KBest using the RPM package and verify KBe
 
     After the installation, the corresponding files are generated in the installation path (the default path is <code>/usr/local/sra\_kbest</code>). The <code>include</code> folder contains the header files of KBest, the <code>lib</code> folder contains the dynamic library files of KBest.
 
-3. Run the <code>pip show</code> command to check whether KBest <code>_xxxx_</code> has been installed.
+3. Run the <code>pip show</code> command to check whether the Python distribution is installed.
 
     ```bash
-    pip show kbest
+    python3.9 -m pip show boostsra-kbest
     ```
 
-    If the command output reads "Name: kbest Version: <code>_xxxx_</code>", the installation is successful.
+    If the command output reads `Name: boostsra-kbest` and `Version: xxxx`, the installation is successful.
 
 ## Uninstalling KBest
 
@@ -147,13 +144,13 @@ During uninstallation, service flows that are being executed are affected. You a
 1. Run the <code>pip uninstall</code> command to uninstall the WHL file.
 
     ```bash
-    pip uninstall kbest
+    python3.9 -m pip uninstall boostsra-kbest
     ```
 
-2. Run the <code>pip show</code> command to check whether KBest <code>_xxxx_</code> has been uninstalled.
+2. Run the <code>pip show</code> command to check whether the Python distribution has been removed.
 
     ```bash
-    pip show kbest
+    python3.9 -m pip show boostsra-kbest
     ```
 
-    If the command output reads "WARNING: Package\(s\) not found: kbest", the uninstallation is successful.
+    If the command output reads `WARNING: Package(s) not found: boostsra-kbest`, the uninstallation is successful.
