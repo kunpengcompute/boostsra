@@ -1,10 +1,10 @@
 # 最佳实践
 
-本文档提供基于KDNN v3.2.0版本适配TensorFlow中矩阵算子（MatMul和FusedMatMul对应KDNN的Gemm算子）的方法。
+本文档提供KDNN适配TensorFlow、适配oneDNN以及适配ONNX Runtime的方法。
 
 ## 适配TensorFlow
 
-本章节提供基于KDNN v3.2.0版本适配TensorFlow中矩阵算子（MatMul和FusedMatMul对应KDNN的Gemm算子）的方法。请参照本章节内容操作，若操作不当，可能会引入未定义行为，请谨慎操作。
+本章节提供KDNN适配TensorFlow中矩阵算子（MatMul和FusedMatMul对应KDNN的Gemm算子）的方法。请参照本章节内容操作，若操作不当，可能会引入未定义行为，请谨慎操作。
 
 1. 安装基础软件。
 
@@ -41,7 +41,7 @@
     export CPLUS_INCLUDE_PATH=/usr/include/python3.9:$CPLUS_INCLUDE_PATH
     ```
 
-    上述配置环境变量命令中的路径“/usr/include/python3.9”为Python.h所在目录，用户操作过程中请以实际编译环境中的路径为准。
+    上述配置环境变量命令中的路径“/usr/include/python3.9“为Python.h所在目录，用户操作过程中请以实际编译环境中的路径为准。
 
 6. 准备KDNN头文件和静态库。
 
@@ -71,7 +71,7 @@
     bazel --output_user_root=../output build -c opt --define=enable_kdnn=true //tensorflow/tools/pip_package:build_pip_package
     ```
 
-    其中“../output”为指定的构建输出目录。
+    其中“../output“为指定的构建输出目录。
 
 10. 安装pip包。
 
@@ -82,14 +82,14 @@
 
 ## 适配oneDNN
 
-本章节提供基于KDNN v3.1.0版本适配oneDNN的方法，请参照本章节内容操作。若操作不当，可能会引入未定义行为，请谨慎操作。
+本章节提供KDNN适配oneDNN的方法，请参照本章节内容操作。若操作不当，可能会引入未定义行为，请谨慎操作。
 
 **适配步骤<a name="section39201312169"></a>**
 
-1. 获取oneDNN适配代码。假设“/path/to”为当前拉取代码路径。
+1. 获取oneDNN适配代码。假设“/path/to“   为当前拉取代码路径。
 
     ```bash
-    git clone -b v3.1.0 https://gitcode.com/openeuler/kail_dnn_adapter.git
+    git clone -b v3.1.0 https://gitcode.com/openeuler/kail_dnn_adapter
     cd kail_dnn_adapter
     git submodule update --init --recursive
     cd oneDNN-open
@@ -97,7 +97,7 @@
     patch -p1 < ../0001-kdnn-adapter.patch
     ```
 
-2. 进入“/path/to/kail\_dnn\_adapter”目录，编译oneDNN。
+2. 进入“/path/to/kail\_dnn\_adapter“目录，编译oneDNN。
 
     - 鲲鹏920 7280Z处理器
 
@@ -106,7 +106,7 @@
         sh build.sh --use_static_kdnn=off
         ```
 
-        选项“--use\_static\_kdnn=on/off”指定编译时使用KDNN静态库或者动态库，默认为“off”。
+        选项“--use\_static\_kdnn=on/off“指定编译时使用KDNN静态库或者动态库，默认为“off“。
 
     - 鲲鹏920新型号处理器（以毕昇编译器为例）
 
@@ -117,23 +117,23 @@
 
     编译产物路径。
 
-    libdnnl.so路径为：“out/oneDNN-open/build/src/”
+    libdnnl.so路径为：“out/oneDNN-open/build/src/“
 
     其依赖库的路径如下：
 
-    - ACL库相关so路径：“out/ComputeLibrary-23.11/build/”
-    - AI库相关so路径：“/usr/local/kdnn/lib/omp/libkdnn.so”
+    - ACL库相关so路径：“out/ComputeLibrary-23.11/build/“
+    - AI库相关so路径：“/usr/local/kdnn/lib/omp/libkdnn.so“
 
     单独链接libdnnl.so可以得到oneDNN v3.4.0的全部接口功能。
 
-    >![note](public_sys-resources/icon-note.gif) **说明：** 
-    >编译命令中，“--compiler=clang”表示使用毕昇编译器，默认使用GCC。
+    >![](public_sys-resources/icon-note.gif) **说明：** 
+    >编译命令中，“--compiler=clang“表示使用毕昇编译器，默认使用GCC。
 
 **适配后验证<a name="section193111321616"></a>**
 
 编译完成后，使用软件自带的测试用例运行和验证是否适配成功。
 
-1. 进入“/path/to/kail\_dnn\_adapter/out/llt/scripts”目录。
+1. 进入“/path/to/kail\_dnn\_adapter/out/llt/scripts“目录。
 
     ```bash
     cd /path/to/kail_dnn_adapter/out/llt/scripts
@@ -147,10 +147,65 @@
 
     如果用例执行结果全部为**passed**，并且有如下图所示信息返回，说明oneDNN适配成功。
 
-    ![适配oneDNN示意图](figures/zh-cn_image_0000002549872587.png)
+    ![](figures/zh-cn_image_0000002549872587.png)
+
+## 适配Onnxruntime
+
+本章节提供KDNN适配Onnxruntime中KdnnFuseAttention（对应KDNN的MultiHead Attention算子）的方法。请参照本章节内容操作，若操作不当，可能会引入未定义行为，请谨慎操作。
+
+1. 获取Onnxruntime 1.26.0开源代码。假设安装路径为`/path/to`。
+ 
+   ```bash
+   cd /path/to
+   git clone --branch v1.26.0 https://github.com/microsoft/onnxruntime.git
+   ```
+ 
+2. 下载优化补丁并合入开源Onnxruntime中。
+ 
+   ```bash
+   git clone --branch master https://gitcode.com/boostkit/onnxruntime.git kp_onnxruntime
+   cd onnxruntime
+   git apply ../kp_onnxruntime/patches/001-boostsra-onnxruntime-1.0.0-graph-optimization.patch
+   ```
+ 
+3. 将KDNN头文件和静态库放入生成的Onnxruntime源码。
+ 
+   ```bash
+   export ORT_PATH=/path/to/onnxruntime
+   mkdir -p $ORT_PATH/onnxruntime/core/kdnn/out
+   cp -r /usr/local/kdnn/include $ORT_PATH/onnxruntime/core/kdnn/out
+   cp -r /usr/local/kdnn/lib $ORT_PATH/onnxruntime/core/kdnn/out
+   ```
+ 
+4. 编译安装onnxruntime。
+ 
+   ```bash
+   ./build.sh --config Release --build_shared_lib --parallel \
+     --compile_no_warning_as_error --skip_submodule_sync \
+     --allow_running_as_root --skip_tests --build_wheel \
+     --cmake_extra_defines onnxruntime_USE_KDNN=ON onnxruntime_USE_SVE=ON \
+     --cmake_extra_defines CMAKE_DISABLE_FIND_PACKAGE_Protobuf=ON \
+     --cmake_extra_defines FETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER
+   ```
+
+安装完成后，运行以下python脚本，可以验证KDNN适配Onnxruntime是否成功。
+ 
+```python
+import onnxruntime as ort
+ 
+print(ort.__version__) 
+print(ort.get_available_providers())
+```
+
+回显信息如下。
+
+```output
+1.26.0
+['KDNNExecutionProvider', 'CPUExecutionProvider', 'AnncExecutionProvider']
+```
 
 ## 修订记录
 
 | 文档版本 | 发布日期 | 修改说明 |
 | ---------- | -------- | -------- |
-| 01 | 2026-09-30 | 第一次正式发布。 |
+| 01 | 2026-12-30 | 第一次正式发布。 |

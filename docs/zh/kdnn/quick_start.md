@@ -1,25 +1,75 @@
 # 快速入门
 
-本文档介绍快速入门，涵盖KDNN安装前提、功能验证与单算子接口调用示例，适用于需要快速入门的用户。
+本章节提供KDNN的快速入门示例。需遵循[《安装指南》](./installation_guide.md)的步骤完成KDNN的安装。
 
-## 前提条件
+## 矩阵乘算子调用示例
 
-使用本文档运行功能验证和调用示例步骤时，请先参见《[安装指南](./installation_guide.md)》完成KDNN的安装。
+### 示例代码
 
-## 功能验证
+创建`matmul_example.cpp`：
 
-编译后进入`out/test/dnn/llt/scripts`目录，执行以下命令运行算子用例。
+```cpp
+#include "kdnn.hpp"
 
-```bash
-python run_daily_build.py  
+#include <cstddef>
+#include <iomanip>
+#include <iostream>
+
+using namespace KDNN;
+
+int main()
+{
+    std::cout << std::fixed << std::setprecision(6);
+
+    TensorInfo aInfo{Shape{2, 2}, Element::TypeT::F32, Layout::AB};
+    TensorInfo bInfo{Shape{2, 2}, Element::TypeT::F32, Layout::AB};
+    TensorInfo cInfo{Shape{2, 2}, Element::TypeT::F32, Layout::AB};
+
+    Gemm matmul(aInfo, bInfo, cInfo);
+
+    float a[] = {1, 2, 3, 4};
+    float b[] = {5, 6, 7, 8};
+    float c[4]{};
+
+    matmul.Run(a, b, c);
+
+    std::cout << "c=[";
+    for (std::size_t i = 0; i < 4; ++i) {
+        if (i != 0) {
+            std::cout << ", ";
+        }
+        std::cout << c[i];
+    }
+    std::cout << "]\n";
+    return 0;
+}
 ```
 
-如果用例全部passed，说明验证成功。
-
-## 单算子接口调用示例
-
-编译后的可执行程序是`out/test/dnn/oneDNN-3.4/build/tests/benchdnn/benchdnn`，可以使用benchdnn验证KDNN算子功能以及性能，以matmul算子为例。
+### 编译命令
 
 ```bash
-./benchdnn --mode=P --matmul --perf-template=Gflops:%0Gflops% --stag=ab --wtag=ab --dtag=ab 128x2048:2048x1024_n"googlenet_v1:ip1*1"
+g++ -O2 -std=c++17 matmul_example.cpp \
+    -I/usr/local/kdnn/include \
+    -L/usr/local/kdnn/lib/omp \
+    -lkdnn -fopenmp \
+    -Wl,-rpath,/usr/local/kdnn/lib/omp \
+    -o matmul_example
 ```
+
+### 运行命令
+
+```bash
+./matmul_example
+```
+
+预期输出：
+
+```output
+c=[19.000000, 22.000000, 43.000000, 50.000000]
+```
+
+## 修订记录
+
+| 文档版本 | 发布日期 | 修改说明 |
+| ---------- | -------- | -------- |
+| 01 | 2026-12-30 | 第一次正式发布。 |
