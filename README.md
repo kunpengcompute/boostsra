@@ -22,7 +22,7 @@
 | KScaNN召回算法 | Kunpeng Scalable Nearest Neighbors，鲲鹏向量检索算法，基于倒排索引，结合鲲鹏架构深度优化索引布局和算法流程，充分挖掘芯片潜力形成的向量检索算法。 | [KScaNN文档](./docs/zh/kscann/README.md) <br>**仅提供文档仓路径，代码仓待开源。** |
 | KRL鲲鹏检索算子库 | Kunpeng Retrieval Library，鲲鹏检索算子库，基于鲲鹏平台优化的用于加速向量检索的算子库，KRL可通过替换算子的形式对faiss原生的HNSW、PQFS、IVFPQ和IVFPQFS等算法进行加速。 | [KRL文档](./docs/zh/krl/README.md)<br>**仅提供文档仓路径，代码仓待开源。** |
 | KVecTurbo召回向量检索加速组件 | KVecTurbo是鲲鹏自研的向量检索加速组件，可对接openGauss向量数据库使用。KVecTurbo通过将高维向量量化压缩，快速获取query的近邻，同时使用SIMD指令集加速距离计算，用于多维向量最近邻搜索。 |[KVecTurbo](https://gitcode.com/boostkit/kvecturbo) |
-| gd-hnsw分布式检索算法 | gd_hnsw是一个面向鲲鹏ARM架构的全局分布式检索算法。相较于传统分片检索的方式（各分片独立检索再汇聚，总计算量随之放大），该算法在全部数据上构建一张HNSW全局图再按分片存储，保留跨分片图边；利用灵衢统一总线的高带宽、低时延远端内存访问能力实现分布式全局检索，减少计算量提升吞吐。 |[gd_hnsw](https://gitcode.com/boostkit/gd_hnsw) |
+| gd-hnsw分布式检索算法 | gd-hnsw是一个面向鲲鹏ARM架构的全局分布式检索算法。相较于传统分片检索的方式（各分片独立检索再汇聚，总计算量随之放大），该算法在全部数据上构建一张HNSW全局图再按分片存储，保留跨分片图边；利用灵衢统一总线的高带宽、低时延远端内存访问能力实现分布式全局检索，减少计算量提升吞吐。 |[gd-hnsw](https://gitcode.com/boostkit/gd-hnsw) |
 
 ## 召回算法扩展
 

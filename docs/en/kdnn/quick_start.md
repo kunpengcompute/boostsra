@@ -1,27 +1,77 @@
 # Quick Start
 
-<!-- md-trans-meta sourceCommit=24bb37cb43d173905925eb7242ca1677ac105f2f translatedAt=2026-11-12T08:58:34.403Z pushedAt=2026-11-13T01:07:09.483Z -->
+<!-- md-trans-meta sourceCommit=9d81a8d46ee090c5c20f76399a1388fa8d852f65 translatedAt=2026-12-17T08:58:34.403Z pushedAt=2026-12-18T11:07:09.483Z -->
 
-This document describes how to get started with KDNN, covering prerequisites for installation, functional verification, and a single-operator API calling example, for users who need a quick start.
+This document provides a quick start example for KDNN. You need to follow the steps in [Installation Guide](./installation_guide.md) to complete the KDNN installation first.
 
-## Prerequisites
+## Matrix Multiplication Operator Calling Example
 
-Before running the functional verification and example invocation steps in this document, please first refer to [Installation Guide](./installation_guide.md) to complete KDNN installation.
+### Example Code
 
-## Function Verification
+Create `matmul_example.cpp`:
 
-After compilation, go to the <code>out/test/dnn/llt/scripts</code> directory and run the following command to run the operator test cases:
+```cpp
+#include "kdnn.hpp"
 
-```bash
-python run_daily_build.py  
+#include <cstddef>
+#include <iomanip>
+#include <iostream>
+
+using namespace KDNN;
+
+int main()
+{
+    std::cout << std::fixed << std::setprecision(6);
+
+    TensorInfo aInfo{Shape{2, 2}, Element::TypeT::F32, Layout::AB};
+    TensorInfo bInfo{Shape{2, 2}, Element::TypeT::F32, Layout::AB};
+    TensorInfo cInfo{Shape{2, 2}, Element::TypeT::F32, Layout::AB};
+
+    Gemm matmul(aInfo, bInfo, cInfo);
+
+    float a[] = {1, 2, 3, 4};
+    float b[] = {5, 6, 7, 8};
+    float c[4]{};
+
+    matmul.Run(a, b, c);
+
+    std::cout << "c=[";
+    for (std::size_t i = 0; i < 4; ++i) {
+        if (i != 0) {
+            std::cout << ", ";
+        }
+        std::cout << c[i];
+    }
+    std::cout << "]\n";
+    return 0;
+}
 ```
 
-If all test cases pass, the verification is successful.
-
-## Single-Operator API Calling Example
-
-The built executable program is `out/test/dnn/oneDNN-3.4/build/tests/benchdnn/benchdnn`. You can use `benchdnn` to verify the functionality and performance of the KDNN operators. The following uses the Matmul operator as an example.
+### Compilation Command
 
 ```bash
-./benchdnn --mode=P --matmul --perf-template=Gflops:%0Gflops% --stag=ab --wtag=ab --dtag=ab 128x2048:2048x1024_n"googlenet_v1:ip1*1"
+g++ -O2 -std=c++17 matmul_example.cpp \
+    -I/usr/local/kdnn/include \
+    -L/usr/local/kdnn/lib/omp \
+    -lkdnn -fopenmp \
+    -Wl,-rpath,/usr/local/kdnn/lib/omp \
+    -o matmul_example
 ```
+
+### Run Command
+
+```bash
+./matmul_example
+```
+
+Expected output:
+
+```output
+c=[19.000000, 22.000000, 43.000000, 50.000000]
+```
+
+## Change History
+
+| Version | Date | Description |
+| ---------- | -------- | -------- |
+| 01 | 2026-12-30 | This is the first official release. |
