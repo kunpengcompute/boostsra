@@ -32,19 +32,20 @@
 
 ### 病毒扫描结果
 
-该软件包、版本文档、产品文档经过防病毒软件扫描，未发现病毒。病毒扫描结果如下所示：
+该软件包、版本文档、产品文档经过防病毒软件扫描，未发现病毒。病毒扫描结果如下所示。
 
------------ SCAN SUMMARY -----------
-Known viruses: 3628071
-Engine version: 1.0.9
-Scanned directories: 0
-Scanned files: 1
-Infected files: 0
-Data scanned: 32.87 MB
-Data read: 10.29 MB (ratio 3.20:1)
-Time: 22.686 sec (0 m 22 s)
-Start Date: 2026:10:08 21:20:51
-End Date: 2026:10:08 21:21:13
+|项目|内容|
+|--|--|
+|Known viruses|3628071|
+|Engine version|1.0.9|
+|Scanned directories|0|
+|Scanned files|1|
+|Infected files|0|
+|Data scanned|32.87 MB|
+|Data read|10.29 MB (ratio 3.20:1)|
+|Time|22.686 sec (0 m 22 s)|
+|Start Date|2026:10:08 21:20:51|
+|End Date|2026:10:08 21:21:13|
 
 ## V3.3.0
 
@@ -188,11 +189,11 @@ End Date: 2026:10:08 21:21:13
 
 | 文档名称 | 内容简介 | 交付形式 |
 | --- | --- | --- |
-| 《版本说明书| 本文档提供KDNN的版本发布信息。 | 开源仓 |
-| 《KDNN 快速入门》| 提供KDNN快速入门指导。 | 开源仓 |
-| 《KDNN 安装指南》| 本文档提供KDNN安装部署等开发指导。 | 开源仓 |
-| 《KDNN API参考》| 提供KDNN提供的API接口定义、接口说明、接口调用示例等。 | 开源仓 |
-| 《KDNN 最佳实践》| 提供KDNN使用的实践案例。 | 开源仓 |
+| 《版本说明书 | 本文档提供KDNN的版本发布信息。 | 开源仓 |
+| 《KDNN 快速入门》 | 提供KDNN快速入门指导。 | 开源仓 |
+| 《KDNN 安装指南》 | 本文档提供KDNN安装部署等开发指导。 | 开源仓 |
+| 《KDNN API参考》 | 提供KDNN提供的API接口定义、接口说明、接口调用示例等。 | 开源仓 |
+| 《KDNN 最佳实践》 | 提供KDNN使用的实践案例。 | 开源仓 |
 
 ### 获取文档的方法
 
