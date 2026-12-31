@@ -149,18 +149,18 @@
 
     ![用例执行结果回显](figures/zh-cn_image_0000002549872587.png)
 
-## 适配Onnxruntime
+## 适配ONNX Runtime
 
-本章节提供KDNN适配Onnxruntime中KdnnFuseAttention（对应KDNN的MultiHead Attention算子）的方法。请参照本章节内容操作，若操作不当，可能会引入未定义行为，请谨慎操作。
+本章节提供KDNN适配ONNX Runtime中KdnnFuseAttention（对应KDNN的MultiHead Attention算子）的方法。请参照本章节内容操作，若操作不当，可能会引入未定义行为，请谨慎操作。
 
-1. 获取Onnxruntime 1.26.0开源代码。假设安装路径为`/path/to`。
+1. 获取ONNX Runtime 1.26.0开源代码。假设安装路径为`/path/to`。
 
    ```bash
    cd /path/to
    git clone --branch v1.26.0 https://github.com/microsoft/onnxruntime.git
    ```
 
-2. 下载优化补丁并合入开源Onnxruntime中。
+2. 下载优化补丁并合入开源ONNX Runtime中。
 
    ```bash
    git clone --branch master https://gitcode.com/boostkit/onnxruntime.git kp_onnxruntime
@@ -168,7 +168,7 @@
    git apply ../kp_onnxruntime/patches/001-boostsra-onnxruntime-1.0.0-graph-optimization.patch
    ```
 
-3. 将KDNN头文件和静态库放入生成的Onnxruntime源码。
+3. 将KDNN头文件和静态库放入生成的ONNX Runtime源码。
 
    ```bash
    export ORT_PATH=/path/to/onnxruntime
@@ -177,7 +177,7 @@
    cp -r /usr/local/kdnn/lib $ORT_PATH/onnxruntime/core/kdnn/out
    ```
 
-4. 编译安装onnxruntime。
+4. 编译安装ONNX Runtime。
 
    ```bash
    ./build.sh --config Release --build_shared_lib --parallel \
@@ -188,21 +188,21 @@
      --cmake_extra_defines FETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER
    ```
 
-安装完成后，运行以下python脚本，可以验证KDNN适配Onnxruntime是否成功。
+5. 安装完成后，运行以下python脚本，可以验证KDNN适配ONNX Runtime是否成功。
 
-```python
-import onnxruntime as ort
+   ```python
+   import onnxruntime as ort
  
-print(ort.__version__) 
-print(ort.get_available_providers())
-```
+   print(ort.__version__) 
+   print(ort.get_available_providers())
+   ```
 
-回显信息如下。
+   回显信息如下。
 
-```output
-1.26.0
-['KDNNExecutionProvider', 'CPUExecutionProvider', 'AnncExecutionProvider']
-```
+   ```output
+   1.26.0
+   ['KDNNExecutionProvider', 'CPUExecutionProvider', 'AnncExecutionProvider']
+   ```
 
 ## 修订记录
 
